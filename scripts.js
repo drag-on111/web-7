@@ -1,13 +1,10 @@
-const container = document.querySelector('#projects-container');
 const projects = [
   { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
   { id: 2, title: "Todo App", tech: "JavaScript" },
-  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" },
-  { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
-  { id: 2, title: "Todo App", tech: "JavaScript" },
-  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" },
+  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" }
 ];
-
+const container = document.querySelector('#projects-container');
+const searchInput = document.querySelector('#search-input');
 function createProjectCard(project) {
   return `
     <div class="project-card">
@@ -16,29 +13,21 @@ function createProjectCard(project) {
     </div>
   `;
 }
-
 function renderProjects(list) {
   if (!container) return;
-
-  container.innerHTML = '';
-
-  list.forEach(project => {
-    container.innerHTML += createProjectCard(project);
-  });
+  const html = list
+    .map(project => createProjectCard(project))
+    .join('');
+  container.innerHTML = html;
 }
-
 renderProjects(projects);
-
-const searchInput = document.querySelector('#search-input');
-
 if (searchInput) {
   searchInput.addEventListener('input', () => {
-    const value = searchInput.value.toLowerCase();
-
+    const value = searchInput.value.toLowerCase().trim(); // Додано .trim(), щоб ігнорувати випадкові пробіли
     const filtered = projects.filter(project =>
-      project.title.toLowerCase().includes(value)
+      project.title.toLowerCase().includes(value) || 
+      project.tech.toLowerCase().includes(value) // Бонус: тепер шукає ще й за технологіями!
     );
-
     renderProjects(filtered);
   });
 }

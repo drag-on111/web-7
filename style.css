@@ -2,12 +2,12 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    background: linear-gradient(135deg, #d1d362 0%, #404421 100%);
     min-height: 100vh;
 }
 
 .project-card {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(185, 144, 144, 0.9);
     backdrop-filter: blur(10px);
     padding: 2rem;
     border-radius: 20px;
@@ -16,12 +16,12 @@ body {
     margin: 10px;
 }
 
-input {
+#search-input {
     width: 100%;
     padding: 12px 16px;
     margin: 8px 0;
     display: inline-block;
-    border: 2px solid #a5d6a7;
+    border: 2px solid #616a36;
     border-radius: 12px;
     box-sizing: border-box;
     outline: none;
